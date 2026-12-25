@@ -16,8 +16,8 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.3.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Extempore
@@ -48,8 +48,8 @@ jobs:
     env:
       EXTEMPORE_TEST_INSTALL: "1"
     steps:
-      - uses: actions/checkout@v7
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.3.0
       - run: pnpm install --frozen-lockfile
       - if: runner.os == 'Linux'
         run: |
