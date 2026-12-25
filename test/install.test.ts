@@ -90,7 +90,7 @@ suite("installing", () => {
         assert.equal(shareDirOf(exe), fs.realpathSync(path.join(root, release.version, "share", "extempore")));
       }
     } finally {
-      fs.rmSync(root, { recursive: true, force: true });
+      fs.rmSync(root, { recursive: true, force: true, maxRetries: 10 });
     }
   });
 });

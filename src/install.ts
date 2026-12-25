@@ -187,14 +187,16 @@ export async function installRelease(
       throw new Error(`${release.archive} doesn't hold ${path.relative(tree, exe)}`);
     }
     const dest = path.join(root, release.version);
-    await fs.promises.rm(dest, { recursive: true, force: true });
+    // Windows holds a file open for a moment after it was written or run, hence
+    // the retries
+    await fs.promises.rm(dest, { recursive: true, force: true, maxRetries: 10 });
     await fs.promises.rename(tree, dest);
     await pointCurrentAt(root, release.version);
     if (process.platform !== "win32" && root === installRoot()) {
       await linkIntoBinDir(path.join(root, "current", "bin", "extempore"));
     }
   } finally {
-    await fs.promises.rm(tmp, { recursive: true, force: true });
+    await fs.promises.rm(tmp, { recursive: true, force: true, maxRetries: 10 });
   }
 }
 
