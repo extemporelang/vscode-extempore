@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- every result goes to the "Extempore" output panel, which only had printed
+  output and errors, and shows in the status bar until the next one
+
 ## 0.4.0
 
 - `Extempore: Install Extempore` (which was `Download binary`) installs the

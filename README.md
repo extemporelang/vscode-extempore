@@ -32,9 +32,10 @@ server the same way `extempore send` does: `$EXTEMPORE_NREPL_PORT`, then a
 | `Extempore: Restart language server`              |                                                                  |
 | `Extempore: Install Extempore`                    |                                                                  |
 
-Each result shows at the end of its form until you next edit the file. Errors
-are also marked on their form until you edit that form or it evaluates cleanly,
-and everything the code prints goes to the "Extempore" output panel. Formatting
+Each result shows at the end of its form until you next edit the file, and in
+the status bar until the next result. The "Extempore" output panel keeps every
+result, along with everything the code prints. Errors are also marked on their
+form until you edit that form or it evaluates cleanly. Formatting
 (`Format Document`, or `editor.formatOnSave`) uses `extempore fmt`'s rules.
 
 ## Settings

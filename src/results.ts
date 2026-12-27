@@ -29,6 +29,15 @@ export function summary(result: EvalResult): string {
   return result.out.trim().split("\n")[0] ?? "";
 }
 
+// What the output panel gets: everything printed, then the error or the values.
+export function transcript(result: EvalResult): string {
+  const out = result.out && !result.out.endsWith("\n") ? `${result.out}\n` : result.out;
+  const lines = result.error
+    ? [result.error.message]
+    : result.values.map((value) => `=> ${value}`);
+  return out + lines.map((line) => `${line}\n`).join("");
+}
+
 // The line a result for range goes on: its last with code on it, so a
 // selection of whole lines, which ends at the start of the next, isn't
 // answered beside the form after it.
@@ -60,6 +69,7 @@ export class Results implements vscode.Disposable {
     { value: vscode.DecorationOptions[]; error: vscode.DecorationOptions[] }
   >();
   private readonly subscriptions: vscode.Disposable[];
+  private status: vscode.Disposable | undefined;
 
   constructor() {
     this.subscriptions = [
@@ -72,22 +82,15 @@ export class Results implements vscode.Disposable {
     ];
   }
 
-  // At the end of range, or without one (a file evaluated cleanly) in the
-  // status bar.
+  // In the output panel, in the status bar until the next result, and at the
+  // end of range if there is one (a file evaluated cleanly has none).
   show(document: vscode.TextDocument, range: vscode.Range | undefined, result: EvalResult): void {
     this.evaluated.fire(result);
-    if (result.out) {
-      this.output.append(result.out.endsWith("\n") ? result.out : `${result.out}\n`);
-    }
-    if (result.error) {
-      this.output.appendLine(result.error.message);
-    }
+    this.output.append(transcript(result));
     const text = summary(result);
-    if (!range) {
-      vscode.window.setStatusBarMessage(`Extempore: ${text || "evaluated"}`, 5000);
-      return;
-    }
-    if (!text) {
+    this.status?.dispose();
+    this.status = vscode.window.setStatusBarMessage(`Extempore: ${text || "evaluated"}`);
+    if (!range || !text) {
       return;
     }
     const key = document.uri.toString();
@@ -132,6 +135,7 @@ export class Results implements vscode.Disposable {
     for (const subscription of this.subscriptions) {
       subscription.dispose();
     }
+    this.status?.dispose();
     this.value.dispose();
     this.error.dispose();
     this.output.dispose();
