@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 
 - every result goes to the "Extempore" output panel, which only had printed
   output and errors, and shows in the status bar until the next one
+- `Extempore: Install Extempore` retries when Windows briefly blocks the removal
+  of a file
+- dependency updates for security advisories
 
 ## 0.4.0
 
