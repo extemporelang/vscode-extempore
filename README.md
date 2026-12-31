@@ -65,6 +65,7 @@ the outline still work if your `extempore` binary has `extempore lsp`.
 ## Development
 
 ```sh
+mise trust
 mise install
 pnpm install
 pnpm build        # dist/extension.js
