@@ -1,0 +1,28 @@
+name: Publish
+
+# Publishes a version tag to the Marketplace. There's no token to store: the
+# publisher's Trusted Publishing policy names this repository and this file, so
+# renaming the file means changing the policy.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.3.0
+      - name: The tag matches package.json
+        run: test "v$(jq -r .version package.json)" = "$GITHUB_REF_NAME"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vsce publish --oidc --no-dependencies
