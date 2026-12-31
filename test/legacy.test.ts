@@ -17,6 +17,10 @@ suite("legacy replies", () => {
 suite("where a result goes", () => {
   const lines = ["(define a 1)", "(define b", "  2)", "", "(c)"];
 
+  test("no inline result when the evaluated lines have been deleted", () => {
+    assert.equal(resultLine(["(c)"], new vscode.Range(1, 0, 2, 4)), undefined);
+  });
+
   test("on the last line of the code evaluated", () => {
     assert.equal(resultLine(lines, new vscode.Range(1, 0, 2, 4)), 2);
   });

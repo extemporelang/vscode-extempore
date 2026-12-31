@@ -41,7 +41,11 @@ export function transcript(result: EvalResult): string {
 // The line a result for range goes on: its last with code on it, so a
 // selection of whole lines, which ends at the start of the next, isn't
 // answered beside the form after it.
-export function resultLine(lines: readonly string[], range: vscode.Range): number {
+export function resultLine(lines: readonly string[], range: vscode.Range): number | undefined {
+  // The document may have shrunk while the evaluation was running.
+  if (range.start.line >= lines.length) {
+    return undefined;
+  }
   let line = range.end.line;
   while (line > range.start.line) {
     const text = line === range.end.line ? lines[line]?.slice(0, range.end.character) : lines[line];
@@ -97,6 +101,9 @@ export class Results implements vscode.Disposable {
     const shown = this.shown.get(key) ?? { value: [], error: [] };
     // a newer result for the same line replaces the older
     const line = resultLine(document.getText().split(/\r?\n/), range);
+    if (line === undefined) {
+      return;
+    }
     shown.value = shown.value.filter((d) => d.range.start.line !== line);
     shown.error = shown.error.filter((d) => d.range.start.line !== line);
     const end = document.lineAt(line).range.end;
