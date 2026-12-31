@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- a result which arrives after you've deleted the code evaluated no longer
+  raises an error. It still goes to the output panel and the status bar
+- dependency updates for security advisories
+
 ## 0.4.1
 
 - every result goes to the "Extempore" output panel, which only had printed
